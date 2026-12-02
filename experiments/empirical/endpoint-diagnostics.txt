@@ -1,0 +1,31 @@
+Step 768, equally weighted means over 36 fits, gains in micro-nats/token
+polar actual: -15.594903
+two_block actual: -24.220652
+two_block - polar actual: -8.625750
+polar linear: 22.892647
+two_block linear: 25.270669
+two_block - polar linear: 2.378023
+polar remainder: 38.487549
+two_block remainder: 49.491321
+two_block - polar remainder: 11.003772
+polar quadratic: -16.415618
+two_block quadratic: -24.007578
+two_block - polar quadratic: -7.591959
+linear absolute error in gain contrast: 29.040524
+quadratic absolute error in gain contrast: 1.847465
+equal positive step, 15 fits, gain contrast -36.202649
+unequal step, 17 fits, gain contrast 13.677221
+both zero step, 4 fits, gain contrast 0.000000
+input radius coefficient of variation: min 0.004305, max 0.026045
+top-half input energy fraction: min 0.823347, max 0.881211
+two-block/polar RMS displacement: min 1.279975, max 1.325001
+t=0.0025, original even cost (micro-nats/token): 1.970525
+t=0.0025, rotated even cost (micro-nats/token): 0.293096
+t=0.0025, 2R/t^2 (nats/token per squared amplitude): -0.536777
+t=0.01, original even cost (micro-nats/token): 31.464950
+t=0.01, rotated even cost (micro-nats/token): 4.680308
+t=0.01, 2R/t^2 (nats/token per squared amplitude): -0.535693
+t=0.04, original even cost (micro-nats/token): 503.952731
+t=0.04, rotated even cost (micro-nats/token): 74.913258
+t=0.04, 2R/t^2 (nats/token per squared amplitude): -0.536299
+t=0.01, maximum mean error lower bound (micro-nats/token): 13.392321

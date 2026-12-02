@@ -1,0 +1,15 @@
+{
+  "schema": "long768_cell_receipt_v1",
+  "identity": "2fe1968d711448524d3ada4fbbd804e16010c8ad6ee2bf98f74cee11b0b01ec8",
+  "seed": 20261123,
+  "step": 768,
+  "panel_id": "panel_1",
+  "layer_file_sha256": {
+    "layers.0.attn.k_proj.weight": "ec773c204f10f13342693f2cc39ab72332d6ad0e1b0cc9b321bac6b5d427f1dc",
+    "layers.0.attn.v_proj.weight": "2aeb9d6cc3d329071bbc19a987055cb859539a24c1e79943a5c667c05778ad46",
+    "layers.5.attn.k_proj.weight": "27f03b4fb56b3a2db494ca72b1db8ed3bbc578d549a22ae28fb65852ee606a3f",
+    "layers.5.attn.v_proj.weight": "971e21aca5fd9be38b8523959232f67362160b3e3fe1026ace98a8ac4f8473f6",
+    "layers.11.attn.k_proj.weight": "77810c6305b45321fbe38a627c8cd814e9d14838fcf9f94ac004ebcf5c0b875d",
+    "layers.11.attn.v_proj.weight": "45a4818c668fe7fe2aeb556200bbd801b6a408c6ec2a013fdbf2a5c8e4be9683"
+  }
+}

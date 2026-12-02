@@ -1,0 +1,71 @@
+{
+  "schema": "long768_probe_v1",
+  "seed": 20261122,
+  "step": 192,
+  "panel_id": "panel_1",
+  "smoke": false,
+  "checkpoint": "a2f4f23d18a129e54e9d2b82a63cd536ce4c00516f0a802fecd3688fce6e69f3",
+  "training_contract": "c6fc948339ef08bf642ff457d40fd947667880dbf7acabd6b0cf14444ef8ce9f",
+  "panels": "59716c8a87690289a1590c6d7e93a1cc1f5ec7c97924d7d75ed3d4f1a6e0f628",
+  "panel_sha256": "074ca9af2dc9a4200ca74e32417876716c15db46f08790fa8709607eaa035491",
+  "panel_files_sha256": {
+    "panel_1.json": "074ca9af2dc9a4200ca74e32417876716c15db46f08790fa8709607eaa035491",
+    "panel_2.json": "033e24455a9d7f4701eeaeb132d1a42038804422da99bfa16baed3f06eb31d24"
+  },
+  "cross_panel_id": null,
+  "design_sha256": "21029a5a04e52863495ab4212db1959cd3f96750b569c870ebff0ba293d5a032",
+  "model": {
+    "vocab_size": 50257,
+    "n_layer": 12,
+    "n_head": 12,
+    "n_embd": 768,
+    "intermediate_size": 2048,
+    "sequence_length": 1024,
+    "rms_norm_eps": 1e-06,
+    "rope_base": 10000.0
+  },
+  "torch": "2.5.0+cu118",
+  "cuda": "11.8",
+  "device": "NVIDIA A100-PCIE-40GB",
+  "script_sha256": "e11bf025b552f9a470d5a0449b2e9618512340df6eb3858d46f01616f6a8e0bb",
+  "measurement_sha256": "f1af47642a89f97dc2493953a6f73ccc80d187a9f72aac236127b31f7b0483b4",
+  "reference_sha256": "eb28e098ecb22b0537925964e1ebdb39507c7e5aa73cd8cbdaf137dcf159363f",
+  "grid": [
+    0,
+    2.604166666666667e-05,
+    5.208333333333334e-05,
+    0.00010416666666666667,
+    0.00020833333333333335,
+    0.0004166666666666667,
+    0.0008333333333333334,
+    0.00125,
+    0.0025,
+    0.005,
+    0.01,
+    0.02,
+    0.04,
+    0.08,
+    0.16,
+    0.32
+  ],
+  "microbatch": 2,
+  "radial_steps": [
+    0.0025,
+    0.01,
+    0.04
+  ],
+  "rotations": [
+    104729,
+    130363
+  ],
+  "matrix_names": [
+    "layers.0.attn.k_proj.weight",
+    "layers.0.attn.v_proj.weight",
+    "layers.5.attn.k_proj.weight",
+    "layers.5.attn.v_proj.weight",
+    "layers.11.attn.k_proj.weight",
+    "layers.11.attn.v_proj.weight"
+  ],
+  "curvature_step": 0.0025,
+  "fp32_tf32_disabled": true
+}

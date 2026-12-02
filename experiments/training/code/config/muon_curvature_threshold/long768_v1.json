@@ -1,0 +1,127 @@
+{
+  "schema": "muon_curvature_threshold_long768_v1",
+  "design": "Three Muon trajectories with shared training inputs and two fully crossed held-out document panels.",
+  "training": {
+    "seeds": [20261121, 20261122, 20261123],
+    "model_template": "code/config/newton_muon_low_rank/03_124m_pair.json",
+    "model": {"vocab_size": 50257, "n_layer": 12, "n_head": 12, "n_embd": 768, "intermediate_size": 2048},
+    "training_data": "data/datasets/newton_muon_low_rank/online768_v1",
+    "training_stream_sha256": "6cc2c914ad633d4336edfe71d4c96150b5124b567389041994b6d4003db0280f",
+    "data_order": "Same uninterrupted sequence of FineWeb training tokens for every initialization.",
+    "method": "muon",
+    "steps": 768,
+    "schedule_steps": 768,
+    "warmdown_steps": 192,
+    "matrix_peak_lr": 0.01,
+    "adam_peak_lr": 0.0036,
+    "matrix_momentum": 0.95,
+    "newton_schulz_iterations": 5,
+    "warmdown_multiplier": "For k completed updates before the next update, min(1, (768 - k) / 192).",
+    "global_batch_sequences": 512,
+    "microbatch_sequences": 8,
+    "gradient_accumulation_steps": 64,
+    "sequence_length": 1024,
+    "tokens_per_update": 524288,
+    "tokens_per_seed": 402653184,
+    "tokens_all_seeds": 1207959552,
+    "checkpoint_steps": [192, 576, 768],
+    "checkpoint_training_tokens": [100663296, 301989888, 402653184],
+    "primary_step": 768,
+    "secondary_steps": [192, 576],
+    "accelerator": "NVIDIA A100-PCIE-40GB",
+    "pytorch_version": "2.5.0+cu118",
+    "cuda_runtime": "11.8",
+    "same_environment_across_seeds": true,
+    "deterministic_algorithms": true
+  },
+  "panels": {
+    "ids": ["panel_1", "panel_2"],
+    "audit_path": "data/experiments/muon_curvature_threshold/long768_v1/panels/audit.json",
+    "audit_sha256": "8c817de33811217be50f70663efcc7c3d1689110d72cc511b63715fa69754e9f",
+    "panel_file_sha256": {
+      "panel_1.json": "074ca9af2dc9a4200ca74e32417876716c15db46f08790fa8709607eaa035491",
+      "panel_2.json": "033e24455a9d7f4701eeaeb132d1a42038804422da99bfa16baed3f06eb31d24"
+    },
+    "selection_salt": "muon-curvature-long768-common-panels-v1",
+    "source_revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "tokenizer": "gpt2",
+    "tokenizer_sha256": "054703c8feda706845dc1a503ce36d3971e9de04cea7232c9f1e719004f528e9",
+    "documents_per_panel": {"gradient": 32, "calibration": 64, "evaluation": 128},
+    "predicted_tokens_per_document": 512,
+    "unique_documents": 448,
+    "crossing": "Freeze each panel once and reuse the identical gradient, calibration and evaluation document IDs and token windows in the identical order for every seed and checkpoint.",
+    "exclusions": "Exclude documents overlapping the full 768-step training stream and previously indexed study documents. All 448 documents and selected windows must be distinct. Record source revision, tokenizer, deterministic selection rule and content digests before measurement."
+  },
+  "probe": {
+    "matrix_names": [
+      "layers.0.attn.k_proj.weight",
+      "layers.0.attn.v_proj.weight",
+      "layers.5.attn.k_proj.weight",
+      "layers.5.attn.v_proj.weight",
+      "layers.11.attn.k_proj.weight",
+      "layers.11.attn.v_proj.weight"
+    ],
+    "candidates": ["polar", "two_block", "gradient"],
+    "zero_step_baseline": true,
+    "normalization": "Frobenius norm equal to sqrt(matrix width) before scalar step selection.",
+    "step_grid": [
+      0, 0.00002604166666666667, 0.00005208333333333334, 0.00010416666666666667,
+      0.00020833333333333335, 0.0004166666666666667, 0.0008333333333333334,
+      0.00125, 0.0025, 0.005, 0.01, 0.02, 0.04, 0.08, 0.16, 0.32
+    ],
+    "step_selection": "Each candidate independently minimizes the same calibration-panel mean on the full common grid. Exact ties choose the smaller step. Keep and report all zero and upper-endpoint selections.",
+    "rotation_seeds": [104729, 130363],
+    "radial_steps": [0.0025, 0.01, 0.04],
+    "curvature_step": 0.0025,
+    "forward_precision": "FP32 with TF32 disabled",
+    "svd_precision": "FP64",
+    "microbatch_sequences": 2,
+    "restoration": "Restore the exact initial matrix between interventions and remeasure the baseline document losses."
+  },
+  "sensitivity_checks": {
+    "crossed_evaluation_panels": {
+      "step": 768,
+      "fit_evaluate_pairs": [["panel_1", "panel_2"], ["panel_2", "panel_1"]],
+      "methods": ["polar", "two_block", "gradient", "zero"],
+      "matrices": "all six probe.matrix_names",
+      "freeze_fit_before_evaluation": true,
+      "reselect_steps": false,
+      "rerun_rotations": false,
+      "role": "Secondary only. With the two within-panel primary pairings these cells form a 2 by 2 table of fixed direction-and-step fit versus evaluation panel. Record matched losses for all methods so fit-panel and evaluation-panel sensitivity are visible."
+    }
+  },
+  "analysis": {
+    "co_primary_step": 768,
+    "co_primary_estimands": {
+      "G": {
+        "contrast": "evaluation CE(polar) minus evaluation CE(two_block), each at its calibration-selected step",
+        "unit": "nats per predicted token",
+        "weights": "Equal weight per evaluation document within panel, six matrices, two panels and three fixed seeds.",
+        "positive_means": "The two-block update achieves lower evaluation loss."
+      },
+      "R": {
+        "radial_step": 0.01,
+        "contrast": "rotated even loss minus original even loss, where even loss averages both perturbation signs and subtracts zero-step loss",
+        "unit": "nats per predicted token",
+        "weights": "Equal weight per evaluation document within panel, two rotations, six matrices, two panels and three fixed seeds.",
+        "negative_means": "The signed row rotations reduce the measured even loss."
+      }
+    },
+    "conditional_on": ["three training checkpoints", "six matrices", "two rotation seeds", "fixed gradient and calibration documents in each panel"],
+    "bootstrap": {
+      "replicates": 10000,
+      "seed": 11781,
+      "confidence": 0.95,
+      "sampling": "In each replicate draw 128 evaluation document indices with replacement independently within each panel. Reuse each panel's index vector across every seed, method, matrix, checkpoint, rotation, perturbation sign and endpoint.",
+      "co_primary_intervals": "For each centered bootstrap replicate take max(abs(G* - G)/SE_G, abs(R* - R)/SE_R). Use the 95th percentile of those maxima as the common critical value for the two intervals.",
+      "standard_errors": "For each endpoint, average the registered contrasts over the fixed seeds, matrices and applicable rotations per document. With two equally weighted panels, SE squared is the sum of the two within-panel sample variances divided by (4 * 128).",
+      "zero_variance": "An exactly constant within-panel contrast for both panels has zero empirical document variability. Give it a point interval and omit it from standardization; if both standard errors are zero, report both point intervals and flag the degenerate document bootstrap."
+    },
+    "descriptive_outputs": [
+      "All per-seed and per-panel contrasts at each stage, plus paired stage changes",
+      "Absolute gains over a zero update and comparisons with the raw gradient",
+      "Per-matrix selected steps, zero and upper-endpoint counts, and rotation effects at all three amplitudes"
+    ],
+    "inference_scope": "The two intervals are simultaneous for the final-step pair (G, R) conditional on the three studied seeds and fitted directions and steps. Checkpoints, panels, matrices and documents do not provide additional independent training seeds."
+  }
+}

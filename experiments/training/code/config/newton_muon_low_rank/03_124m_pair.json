@@ -1,0 +1,23 @@
+{
+  "schema": "newton_muon_low_rank_124m_pair_v1",
+  "model": {"vocab_size": 50257, "n_layer": 12, "n_head": 12, "n_embd": 768, "intermediate_size": 2048, "sequence_length": 1024},
+  "seed": 20261104,
+  "steps": 96,
+  "schedule_steps": 6200,
+  "warmdown_steps": 1800,
+  "microbatch": 8,
+  "global_batch": 512,
+  "eval_microbatch": 8,
+  "validation_tokens": 524288,
+  "validation_steps": [32, 64, 96],
+  "newton": {"lr": 0.01, "momentum": 0.95, "ns_steps": 5, "beta": 0.95, "ridge": 0.2, "refresh": 32, "init_scale": 0.001},
+  "adam_lr": 0.0036,
+  "cpu_threads": 6,
+  "max_wall_hours": 1,
+  "memory_reserved_cap_gib": 21,
+  "final_fp32_validation": true,
+  "method_order": ["newton_full", "muon"],
+  "evidence_role": "one-seed 96-step prefix of historical 6200-step schedule; no cooldown yet; not a full benchmark reproduction",
+  "preserved": ["124M architecture", "1024 context", "512 effective batch", "matrix/backup LR", "EMA/Nesterov/NS5", "K refresh/EMA/ridge", "zero weight decay"],
+  "differences_from_historical_run": ["64M-token local FineWeb discovery stream", "50331648 training tokens per method", "524288 validation tokens", "new seed", "eager reference kernels instead of historical compiled Triton kernels", "TF32 disabled", "GPU environment", "microbatch 8 with 64 accumulation passes"]
+}

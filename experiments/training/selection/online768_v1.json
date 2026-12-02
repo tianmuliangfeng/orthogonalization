@@ -1,0 +1,36 @@
+{
+  "deduplication": "exact content only; near-duplicate exclusion not guaranteed",
+  "documents_sha256": "66c9db66d10f0f6ab8f855dc1ca41ddd6fe8e7d843677c5b799b8ad32742b3b5",
+  "evidence_role": "discovery_only",
+  "extension_config_sha256": "c27226bc0c0277cbab55e2f2d7f4e4ac99775f80f13d1d94da8a652d1b78092f",
+  "files": {
+    "probe_discovery": {
+      "name": "probe_discovery.bin",
+      "sha256": "a9d413b17df5a3a293424b9b80403b64ca85762959402fbd5416646a0d3770da",
+      "tokens": 3000000
+    },
+    "train": {
+      "name": "train.bin",
+      "sha256": "6cc2c914ad633d4336edfe71d4c96150b5124b567389041994b6d4003db0280f",
+      "tokens": 402653185
+    }
+  },
+  "parent_manifest_sha256": "85e7ef7667f7e31c55d37f0cd8e022467c51a3e2038b88ddabc15ed804162d65",
+  "prefix_sha256": "0dc35e213f2cc368f0d4aecc0fca393f88cf2f5b3c98254b961955650aa4887a",
+  "prefix_tokens": 100663297,
+  "provenance": {
+    "config": "sample-10BT",
+    "repo": "HuggingFaceFW/fineweb",
+    "revision": "9bb295ddab0e05d785b879661af7260fed5140fc",
+    "tokenizer": "gpt2",
+    "tokenizer_sha256": "054703c8feda706845dc1a503ce36d3971e9de04cea7232c9f1e719004f528e9",
+    "versions": {
+      "datasets": "5.0.0",
+      "huggingface-hub": "1.21.0",
+      "tiktoken": "0.13.0"
+    }
+  },
+  "schema": "temporal_data_v1",
+  "split": "sha256(utf8_document)%20; 0=probe",
+  "status": "COMPLETE"
+}

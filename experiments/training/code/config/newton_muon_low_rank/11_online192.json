@@ -1,0 +1,75 @@
+{
+  "steps": 192,
+  "warmdown_steps": 48,
+  "base": "code/config/newton_muon_low_rank/03_124m_pair.json",
+  "data": "data/datasets/newton_muon_low_rank/online192_v1",
+  "output": "data/experiments/newton_muon_low_rank/11_online_short/20261105_online192_01",
+  "report": "outputs/newton_muon_low_rank/11_online_short/20261105_online192_01",
+  "development": "data/experiments/newton_muon_low_rank/08_kappa_grid/20261104_grid01/development_panels.json",
+  "jobs": [
+    [
+      20261121,
+      "muon"
+    ],
+    [
+      20261121,
+      "newton_full"
+    ],
+    [
+      20261121,
+      "online_low_rank"
+    ],
+    [
+      20261122,
+      "online_low_rank"
+    ],
+    [
+      20261122,
+      "newton_full"
+    ],
+    [
+      20261122,
+      "muon"
+    ]
+  ],
+  "evaluation_steps": [
+    0,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128,
+    144,
+    160,
+    176,
+    192
+  ],
+  "late_steps": [
+    160,
+    176,
+    192
+  ],
+  "checkpoint_interval": 32,
+  "rank": 8,
+  "kappa_max": 8,
+  "rho_max": 0.25,
+  "beta": 0.95,
+  "targets": [
+    "layers.5.attn.q_proj.weight",
+    "layers.5.mlp.up_proj.weight",
+    "layers.5.mlp.down_proj.weight"
+  ],
+  "build_after": [
+    16,
+    48,
+    80,
+    112,
+    144,
+    176
+  ],
+  "normalization": "fp32_before_bf16_ns5",
+  "required_free_gib": 12
+}

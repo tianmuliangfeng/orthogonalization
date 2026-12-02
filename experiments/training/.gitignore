@@ -1,0 +1,7 @@
+__pycache__/
+tmp/
+work/
+data/datasets/
+data/cache/
+data/experiments/muon_curvature_threshold/panels/
+data/experiments/muon_curvature_threshold/long768_v1/panels/panel_*.json

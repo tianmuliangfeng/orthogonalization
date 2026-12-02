@@ -1,0 +1,97 @@
+{
+  "units": "natural-log cross entropy per token, equal weight per document",
+  "bootstrap_repeats": 5000,
+  "bootstrap_seed": 11781,
+  "scope": "Intervals condition on the named checkpoint, matrices, directions and calibration panels.",
+  "pairing": "Every bootstrap draw resamples whole held-out documents jointly across matrices and directions.",
+  "radial_bands": "95% max-standardized centered bootstrap bands across one seed's signed rotated-minus-identity contrasts.",
+  "seeds": {
+    "20261121": {
+      "n_C_documents": 64,
+      "n_matrices": 6,
+      "primary_two_block_gain_over_polar": {
+        "mean": -8.289682538335322e-06,
+        "lo95": -1.388230964949148e-05,
+        "hi95": -2.5391641077380644e-06
+      },
+      "comparison_with_gradient": {
+        "mean": -6.201430758208856e-06,
+        "lo95": -1.873068056834996e-05,
+        "hi95": 6.8936020331339375e-06
+      },
+      "primary_contrast_mean_actual_and_model": {
+        "actual_gain": -8.289682538335322e-06,
+        "linear_gain": -4.12033284066542e-06,
+        "quadratic_gain": -8.369357418627922e-06
+      },
+      "linear_contrast_mae": 4.872240208444802e-06,
+      "quadratic_contrast_mae": 7.967488029259912e-08,
+      "n_grid_upper_selected": 0,
+      "n_grid_zero_selected": 13,
+      "n_selected_nonzero_scales": 5,
+      "linear_mae_nonzero_steps": 2.055509930626185e-05,
+      "quadratic_mae_nonzero_steps": 6.063687184310173e-07,
+      "radial_family_comparisons": 36,
+      "radial_family_critical_value": 2.849652261149326,
+      "radial_signed_differences_excluding_zero_simultaneously": 32
+    },
+    "20261122": {
+      "n_C_documents": 64,
+      "n_matrices": 6,
+      "primary_two_block_gain_over_polar": {
+        "mean": -4.03670938009526e-07,
+        "lo95": -2.515849442360126e-06,
+        "hi95": 1.7486712140080124e-06
+      },
+      "comparison_with_gradient": {
+        "mean": -6.578129604362104e-06,
+        "lo95": -1.3960647061391403e-05,
+        "hi95": 7.80196280038738e-07
+      },
+      "primary_contrast_mean_actual_and_model": {
+        "actual_gain": -4.03670938009526e-07,
+        "linear_gain": -8.39496883423693e-07,
+        "quadratic_gain": -4.3859541436463303e-07
+      },
+      "linear_contrast_mae": 4.358259454141669e-07,
+      "quadratic_contrast_mae": 3.4924476355106984e-08,
+      "n_grid_upper_selected": 0,
+      "n_grid_zero_selected": 14,
+      "n_selected_nonzero_scales": 4,
+      "linear_mae_nonzero_steps": 3.791579009212182e-06,
+      "quadratic_mae_nonzero_steps": 2.5892567104721385e-07,
+      "radial_family_comparisons": 36,
+      "radial_family_critical_value": 2.905674025361381,
+      "radial_signed_differences_excluding_zero_simultaneously": 36
+    },
+    "20261123": {
+      "n_C_documents": 64,
+      "n_matrices": 6,
+      "primary_two_block_gain_over_polar": {
+        "mean": 1.3317639333099152e-05,
+        "lo95": 1.8896246817112764e-06,
+        "hi95": 2.4235259793564653e-05
+      },
+      "comparison_with_gradient": {
+        "mean": 9.683376331892646e-06,
+        "lo95": -2.409658717743753e-05,
+        "hi95": 4.4138690634365476e-05
+      },
+      "primary_contrast_mean_actual_and_model": {
+        "actual_gain": 1.3317639333099152e-05,
+        "linear_gain": 5.497768777521295e-06,
+        "quadratic_gain": 1.4676317548585498e-05
+      },
+      "linear_contrast_mae": 2.1513592947735425e-05,
+      "quadratic_contrast_mae": 2.130404818025129e-06,
+      "n_grid_upper_selected": 1,
+      "n_grid_zero_selected": 0,
+      "n_selected_nonzero_scales": 18,
+      "linear_mae_nonzero_steps": 2.585715258426176e-05,
+      "quadratic_mae_nonzero_steps": 3.1616401342285147e-06,
+      "radial_family_comparisons": 36,
+      "radial_family_critical_value": 2.8809996061078214,
+      "radial_signed_differences_excluding_zero_simultaneously": 35
+    }
+  }
+}

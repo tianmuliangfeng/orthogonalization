@@ -1,0 +1,11 @@
+{
+  "contract": "c6fc948339ef08bf642ff457d40fd947667880dbf7acabd6b0cf14444ef8ce9f",
+  "design_sha256": "21029a5a04e52863495ab4212db1959cd3f96750b569c870ebff0ba293d5a032",
+  "seed": 20261122,
+  "method": "muon",
+  "tokens_per_step": 524288,
+  "step": 576,
+  "tokens": 301989888,
+  "initial_sha256": "c63ff554a07f046eebd80f5dd9116a940e2039db9b1ea0b65d8540daa4324358",
+  "checkpoint_sha256": "b6c86f14f48fafe03e0b9a01006fbe62e9e66deaac802a370b63fb4dd4a0df03"
+}

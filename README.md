@@ -1,6 +1,15 @@
 # Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps
 
-This Lean 4 formalization covers the final manuscript’s 24 numbered theorems, lemmas, propositions and corollaries. The proof index links each mathematical statement to its Lean proof and records its hypotheses. [Anonymous paper (PDF)](reference/paper.pdf) · [Theorem-by-theorem proof index](audit/coverage.md)
+This repository contains the Lean proofs, numerical calculations, and frozen-checkpoint experiments for the paper. [Anonymous paper (PDF)](reference/paper.pdf)
+
+| To reproduce a result | Start here |
+|---|---|
+| Check a theorem and its hypotheses | The [proof index](audit/coverage.md) maps all 24 numbered results to their Lean declarations. Build instructions are below. |
+| Recompute a numerical table or redraw a figure | The [numerical guide](experiments/THEORY.md) gives the CPU commands, quadrature checks, and font requirements. |
+| Recompute the checkpoint comparisons | The [empirical guide](experiments/EMPIRICAL.md) starts from the recorded measurements and reconstructs the paired estimates and intervals. |
+| Inspect how the measurements were collected | The [training and measurement guide](experiments/training/README.md) describes the model, data inputs, checkpoint selection, and interventions. |
+
+At the prespecified endpoint (step 768), polar minus two-block loss was −8.63 micro-nats per token, with a simultaneous 95% interval of [−13.91, −3.35]. The rotated minus original even cost was −26.78 [−27.49, −26.08] in the same units. These are single-matrix interventions on three fixed training runs. The intervals resample evaluation documents and condition on those runs.
 
 ## The two questions
 

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "seed": 20261121,
+  "smoke": false,
+  "torch": "2.5.0+cu118",
+  "cuda": "11.8",
+  "device": "NVIDIA A100-PCIE-40GB",
+  "checkpoint": "628e74163c4d22ac0a12cd6c4d6b4aaa45c0ea92b9849b59e756d7016c97b8c7",
+  "panels": "4850594a7238120d52fd3c25fc874b93e483c508959b1b2a0612c1da20e4737b",
+  "model": {
+    "vocab_size": 50257,
+    "n_layer": 12,
+    "n_head": 12,
+    "n_embd": 768,
+    "intermediate_size": 2048,
+    "sequence_length": 1024,
+    "rms_norm_eps": 1e-06,
+    "rope_base": 10000.0
+  },
+  "script_sha256": "f1af47642a89f97dc2493953a6f73ccc80d187a9f72aac236127b31f7b0483b4",
+  "reference_sha256": "eb28e098ecb22b0537925964e1ebdb39507c7e5aa73cd8cbdaf137dcf159363f",
+  "grid": [
+    0.0,
+    0.00010416666666666667,
+    0.00020833333333333335,
+    0.0004166666666666667,
+    0.0008333333333333334,
+    0.00125,
+    0.0025,
+    0.005,
+    0.01,
+    0.02,
+    0.04,
+    0.08
+  ],
+  "microbatch": 2,
+  "radial_steps": [
+    0.0025,
+    0.01,
+    0.04
+  ],
+  "rotations": [
+    104729,
+    130363
+  ],
+  "curvature_step": 0.0025,
+  "fp32_tf32_disabled": true
+}

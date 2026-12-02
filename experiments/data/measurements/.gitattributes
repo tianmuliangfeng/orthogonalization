@@ -1,0 +1,3 @@
+# Run receipts validate exact input bytes, including the registered design file.
+*.json -text
+**/*.json -text

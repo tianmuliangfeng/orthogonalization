@@ -1,3 +1,5 @@
 .lake/
 audit-running.tmp
 __pycache__/
+/experiments/results/
+/experiments/generated-figures/

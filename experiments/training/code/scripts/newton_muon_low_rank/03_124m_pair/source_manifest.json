@@ -1,0 +1,19 @@
+{
+  "extracted_symbols": [
+    "LlamaAttention",
+    "LlamaBlock",
+    "LlamaForCausalLM",
+    "ModelConfig",
+    "RMSNorm",
+    "ReferenceMuon",
+    "SharedInputNewtonMuon",
+    "SwiGLU",
+    "apply_rotary",
+    "unique_storage_bytes"
+  ],
+  "adaptations": [
+    "AST extraction of unchanged model and optimizer definitions",
+    "activation custom ops replaced by eager FP32 matmul/reduction",
+    "NS5 uses separately labelled eager BF16 implementation; not production Triton parity"
+  ]
+}

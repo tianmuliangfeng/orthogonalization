@@ -1,0 +1,30 @@
+{
+  "stage": 768,
+  "co_primary": {
+    "G": {
+      "mean": -8.62574955552062e-06,
+      "se": 2.374458724739917e-06,
+      "lo95": -1.3197196905258535e-05,
+      "hi95": -4.035413638977327e-06,
+      "simul_lo95": -1.390519247458449e-05,
+      "simul_hi95": -3.3463066364567485e-06,
+      "max_t_critical": 2.223430066000472,
+      "zero_document_variance": false
+    },
+    "R": {
+      "mean": -2.6784642445779965e-05,
+      "se": 3.17252487409364e-07,
+      "lo95": -2.740706155664365e-05,
+      "hi95": -2.6160534855502858e-05,
+      "simul_lo95": -2.749003116479938e-05,
+      "simul_hi95": -2.6079253726760548e-05,
+      "max_t_critical": 2.223430066000472,
+      "zero_document_variance": false
+    }
+  },
+  "interval_units": "nats per predicted token",
+  "scope": "The two intervals are simultaneous for the final-step pair (G, R) conditional on the three studied seeds and fitted directions and steps. Checkpoints, panels, matrices and documents do not provide additional independent training seeds.",
+  "n_training_seeds": 3,
+  "within_panel_draws": 10000,
+  "rotation_band_family": "36 rotations x amplitudes x matrices per fixed seed, stage and panel"
+}

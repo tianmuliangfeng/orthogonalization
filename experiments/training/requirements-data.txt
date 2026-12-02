@@ -1,0 +1,4 @@
+datasets==5.0.0
+huggingface-hub==1.21.0
+pyarrow==26.0.1
+tiktoken==0.13.0

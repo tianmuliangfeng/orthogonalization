@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "code/config/newton_muon_low_rank/03_124m_pair.json": "679b55544bb2b03f7152e8637ec31ba08be89c4abfe729c63169f8728a71aa38",
+    "code/scripts/newton_muon_low_rank/03_124m_pair/data.py": "bc241ac629bda6a6a4575f7c5e78e398544dfc2695e9a350539c86b00be0b824",
+    "code/scripts/newton_muon_low_rank/03_124m_pair/engine.py": "8f181cd6e261e9f6042030063802f8945f89a4ce3b23525de12dc0c6637d53e2",
+    "code/scripts/newton_muon_low_rank/03_124m_pair/reference.py": "eb28e098ecb22b0537925964e1ebdb39507c7e5aa73cd8cbdaf137dcf159363f",
+    "code/scripts/newton_muon_low_rank/03_124m_pair/temporal_math.py": "458fceb135b92bdec25480e033398609422f1ce4c4534753202c11b9eed93487",
+    "code/scripts/newton_muon_low_rank/04_low_rank_branch/core.py": "d4547c50de0dcb099a311cf90d77344463818fbf6c6bdfe1a803cbc0c1b2c4c3",
+    "code/scripts/newton_muon_low_rank/04_low_rank_branch/io_utils.py": "ca5ffa6ae9998bc1c852fa2eeebac6d48a7938ec4009904c5d32d92bdecf2f1d",
+    "code/scripts/newton_muon_low_rank/05_bounded_strength/bounded.py": "1b7cd6bd84a964befface04a675b44304d01a08f83068cc0a9c3f515f0f15adc",
+    "code/scripts/newton_muon_low_rank/10_refresh_diagnosis/normalization_replay.py": "3433d94e29dccfb7358bd0ed1a4e0d1bc1cc25cfb2d8cf80cd740434089ac2e4",
+    "code/scripts/newton_muon_low_rank/11_online_short/online.py": "13d6bc5cbbb89cfc9a8e20dfe1bd8683af5914a225d7f49be331ff32f40ae03c"
+  }
+}
