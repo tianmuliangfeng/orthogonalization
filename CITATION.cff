@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: software
+title: "orthogonalization"
+message: "If you use the code, proofs or measurements, please cite the paper below."
+authors:
+  - family-names: Zeng
+    given-names: Sixian
+repository-code: "https://github.com/tianmuliangfeng/orthogonalization"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps"
+  authors:
+    - family-names: Zeng
+      given-names: Sixian
+  year: 2026
+  notes: "arXiv:2611.35745"
+  url: "https://arxiv.org/abs/2611.35745"

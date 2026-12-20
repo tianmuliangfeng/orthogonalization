@@ -64,7 +64,19 @@ pdflatex main.tex
 pdflatex main.tex
 ~~~
 
+## Licenses
+
+| Material | Terms |
+|---|---|
+| Original code, including Lean proofs | [MIT](LICENSE) |
+| Original experimental measurements and derived results | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Covered files and attribution](experiments/DATA-LICENSE.md) |
+| Third-party code, dependencies, datasets, models and templates | Their original licenses and notices continue to apply. |
+
+The [paper, LaTeX sources and figures](reference/) are outside both grants. The bundled style and bibliography files retain their original notices.
+
 ## Citation
+
+Please cite the [paper](https://arxiv.org/abs/2611.35745) using the BibTeX below or the [citation metadata](CITATION.cff).
 
 ~~~bibtex
 @misc{zeng2026gradientorthogonalization,
