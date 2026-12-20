@@ -38,3 +38,16 @@ At step 768 the mean two-block gain minus polar gain is **−8.63** with simulta
 For each main-study panel, sets A, B and C contain 32 gradient, 64 calibration and 128 evaluation documents. The calibration rule chooses the lowest mean loss on B, taking the smaller amplitude in a tie. The main analysis checks that choice against the per-document grid measurements. Within each panel it draws 10,000 common resamples of held-out document indices using PCG64 with seed 11781. A resampled index is shared across matrices, directions, seeds and stages for that panel. The two endpoint intervals use the joint maximum of the absolute centered, standardized draws. The inferences condition on the three trained models and fitted steps. The pilot uses 5,000 document resamples separately for each seed.
 
 [Document panels](data/measurements/document-panels.json) contain the ordered document identifiers for matching repeated measurements. The measurement data provide scalar statistics, document losses and opaque identifiers. CPU reanalysis starts at those measurements and requires neither training text nor checkpoint weights. The design and per-cell receipts preserve the settings used to collect the data. The main analysis validates the original record identities, the checkpoint and panel identifiers and the calibration and evaluation pairing.
+
+## Additional comparisons
+
+Run these checks from `experiments/` with the same Python environment.
+
+~~~sh
+python -B empirical/step768_contrasts.py
+python -B pilot_controls/verify.py
+~~~
+
+The [first script](empirical/step768_contrasts.py) pairs the step-768 losses in Table 4, including polar versus raw gradient, and recovers the fixed-amplitude and crossed-panel diagnostics. The [second](pilot_controls/README.md) checks the exploratory short-schedule controls in Appendix L.5. The latter use different checkpoints from the primary study.
+
+The [transfer calculation](TRANSFER.md) recomputes Table 10 from the archived measurements. The [independent frozen-model check](block_probe/README.md) provides the data and commands for Appendix L.7. The [quadratic checks](theory/check_orbits.py) enumerate small cases for Appendix A.2.

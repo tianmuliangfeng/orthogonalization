@@ -1,59 +1,78 @@
 # Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps
 
-This repository contains the Lean proofs, numerical calculations, and frozen-checkpoint experiments for the paper. [Anonymous paper (PDF)](reference/paper.pdf)
+**Sixian Zeng** · Qiuzhen College, Tsinghua University
 
-| To reproduce a result | Start here |
+[arXiv:2611.35745](https://arxiv.org/abs/2611.35745) · [Paper PDF](reference/paper.pdf) · [LaTeX source](reference/main.tex) · [Lean proof index](audit/coverage.md) · [Experiments](experiments/README.md)
+
+Gradient orthogonalization gives every singular direction the same step length. When is that restriction optimal, and how much can it cost in a single step? A single weak singular direction can make the threshold for exact optimality grow exponentially even as the gain lost by using a common step tends to zero.
+
+This repository accompanies the v2 manuscript. It contains the mathematical proofs, numerical solvers, training and measurement code, and the recorded losses used for the paper's comparisons.
+
+## Find a result
+
+| Paper | Code and evidence |
 |---|---|
-| Check a theorem and its hypotheses | The [proof index](audit/coverage.md) maps all 24 numbered results to their Lean declarations. Build instructions are below. |
-| Recompute a numerical table or redraw a figure | The [numerical guide](experiments/THEORY.md) gives the CPU commands, quadrature checks, and font requirements. |
-| Recompute the checkpoint comparisons | The [empirical guide](experiments/EMPIRICAL.md) starts from the recorded measurements and reconstructs the paired estimates and intervals. |
-| Inspect how the measurements were collected | The [training and measurement guide](experiments/training/README.md) describes the model, data inputs, checkpoint selection, and interventions. |
+| Theorem 3.1 · Critical slope | [Spectral bounds](MuonOutlier/UniformMatrixCap.lean), [threshold](MuonOutlier/CriticalRightSlope.lean), [attainment](MuonOutlier/CapAttainment.lean) |
+| Section 3.1 and Theorem 4.1 · Gain gaps | [Single weak direction](MuonOutlier.lean), [matched radial moments](MuonOutlier/MatchedMatrixLimit.lean), [numerical tables and figures](experiments/THEORY.md) |
+| Section 5 · Frozen Transformer layers | [Recorded measurements and analysis](experiments/EMPIRICAL.md), [training and data preparation](experiments/training/README.md) |
+| Appendix A.2 · Limits of orthogonal probes | [Mathematical argument](reference/model-appendix.tex), [small-dimensional checks](experiments/theory/check_orbits.py) |
+| Appendix L · Additional experiments | [Short-schedule controls](experiments/pilot_controls/README.md), [rotation predictions](experiments/TRANSFER.md), [pretrained GPT-2](experiments/block_probe/README.md) |
 
-At the prespecified endpoint (step 768), polar minus two-block loss was −8.63 micro-nats per token, with a simultaneous 95% interval of [−13.91, −3.35]. The rotated minus original even cost was −26.78 [−27.49, −26.08] in the same units. These are single-matrix interventions on three fixed training runs. The intervals resample evaluation documents and condition on those runs.
+## Reproduce the main comparisons
 
-## The two questions
+Use Python 3.10 or later. The following commands start at the repository root and run on CPU using the included measurements. No training run or model download is needed.
 
-**When is a prescribed polar step globally optimal?** On the unit sphere, let $`S=(G^{\mathsf T}G)^{1/2}`$ and write $`\tau`$ for its trace. Set $`C=S/\tau`$. The density cost $`K(C)`$ is the least essential upper bound on a nonnegative density of mean one whose weighted second moment is $`C`$. At a kink with zero left slope, the least right slope that makes the prescribed polar step optimal over all rectangular updates is $`B_{\min}=\tau K(C)`$. For a positive definite target of trace one in dimension $`n\ge 2`$, set $`T=nC`$ and $`F=\lVert T-I_n\rVert_F`$. Theorem 3.1 gives absolute positive constants $`c_0,C_0`$ such that
+~~~sh
+python -m pip install numpy
+python -B experiments/empirical/verify.py
+python -B experiments/empirical/step768_contrasts.py
+~~~
 
-```math
-c_0(1+F)\;\le\;K(C)\sqrt{\det T}\;\le\;C_0(1+F).
-```
+The first script checks the main study, both pilot grids and all 36 final-step fits. The second computes the following paired contrasts at step 768, in micro-nats per token.
 
-The density at the finite threshold exists. The same measurable multiplier realizes every entry of the moment matrix. [Critical slope bounds](MuonOutlier/UniformMatrixCap.lean) · [Optimality at the threshold](MuonOutlier/CriticalRightSlope.lean) · [Attainment](MuonOutlier/CapAttainment.lean)
+| Contrast | Mean | Simultaneous 95% interval |
+|---|---:|---:|
+| Polar loss minus fixed-ratio two-block loss | −8.63 | [−13.91, −3.35] |
+| Rotated minus original even cost at amplitude 0.01 | −26.78 | [−27.49, −26.08] |
 
-**How much gain is lost after choosing the best polar step length?** Let $`\Delta_n`$ be the optimal gain over all updates minus the optimal gain on the polar ray. Consider the unit-sphere example with nuclear norm one, one normalized singular value $`e^{-\gamma n}`$ for fixed $`\gamma>0`$, and the other normalized singular values equal. For the gap, use the hinge budget $`B_n=n`$. The same gradient sequence satisfies both conclusions
+The intervals describe variation across evaluation documents conditional on the three training runs and fitted steps. At this endpoint, neither the polar step nor the two-block step showed a clear gain over leaving the weights unchanged.
 
-```math
-\lim_{n\to\infty}\frac{\log B_{\min}}{n}=\frac{\gamma}{2},\qquad \Delta_n=O(n^{-1/2}).
-```
+## Check the Lean proofs
 
-Theorem 4.1 gives a different behavior for fixed macroscopic blocks with nonflat limiting nuclear shares. A thin shell and normalized Gaussian inputs can have exactly the same first two radial moments at each sufficiently large width. The shell gap vanishes at and above its entropy threshold. The Gaussian gap stays strictly positive at every finite positive exponential budget rate. [Single-outlier example](MuonOutlier.lean) · [Matched-radius theorem](MuonOutlier/MatchedMatrixLimit.lean)
+The [proof index](audit/coverage.md) maps 24 numbered mathematical results to their statements and Lean declarations. The [compiler report](audit/compiler.txt) and [dependency list](audit/dependencies.txt) record the checks. Appendix A.2 contains additional unnumbered arguments outside this formalization.
 
-Appendix A allows the output curvature to depend on the input direction. Proposition A.1 gives the resulting stationarity criterion. Proposition A.2 gives necessary and sufficient conditions for a zero limiting gain gap under blockwise curvature on the sphere, the matched shell and the normalized Gaussian. Theorem I.1 also covers limiting spectra that vanish on a set of positive measure. Section 5 and Appendix L report measurements from three language-model runs. [Directional stationarity](MuonOutlier/DirectionalCriterionPhysical.lean) · [Directional gain gaps](MuonOutlier/DirectionalFinal.lean) · [Limiting spectra](MuonOutlier/ContinuumFinal.lean) · [Checkpoint identities](MuonOutlier/CheckpointIdentities.lean)
+Install [elan](https://github.com/leanprover/elan), Git and Python 3. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) pin Lean and mathlib. Run these commands from the repository root.
 
-## Reading the proofs
-
-| Question | Proof entry |
-|---|---|
-| How does a kink give a condition on all matrix entries? | [Selector criterion](MuonOutlier/SelectorCriterion.lean) and [directional support formula](MuonOutlier/SelectorSupport.lean) |
-| Where do the determinant bounds come from? | [Density model](MuonOutlier/Moments.lean), [ellipsoidal integral](MuonOutlier/SphereEllipsoid.lean), [diagonal moments](MuonOutlier/DiagonalMoments.lean), [rotation to general matrices](MuonOutlier/SphereRotation.lean), and [halfspace comparison](MuonOutlier/HalfspaceCap.lean) |
-| What changes when the input radius varies? | [Block matrix limits](MuonOutlier/SpectralMatrixLimit.lean), [Gaussian block large deviations](MuonOutlier/BlockProbability.lean), [near-optimal scales](MuonOutlier/GaussianNear.lean), and [large-budget asymptotics](MuonOutlier/SpectralMatrixCorollaries.lean) |
-| Which limiting spectra and ranks are covered? | [Continuum spectrum theorem](MuonOutlier/ContinuumFinal.lean) and [rank-deficient polar optimality](MuonOutlier/RankOptimal.lean) |
-| When can a finite sample support a prescribed step? | [Convex weights](MuonOutlier/Geometry.lean) and [median sample size for independent directions](MuonOutlier/SampleMedianMatrix.lean) |
-
-The [proof index](audit/coverage.md) links each original statement to its Lean declaration and records assumptions, constants, and the order of limits. The [compiler report](audit/compiler.txt) contains the checked types and per-declaration axiom results. In a fresh environment containing only external dependencies, the Lean kernel checked all 3,626 project constants across 256 modules, including the 1,342 theorem and lemma declarations in the sources. The [dependency list](audit/dependencies.txt) names the constants used in each declaration and its proof. All proof modules are reachable from the [library entry point](MuonOutlier.lean).
-
-## Reproducing the check
-
-Install elan, Git, and Python 3. The [toolchain file](lean-toolchain) selects Lean 4.35.0-rc2, and the [Lake configuration](lakefile.toml) pins mathlib. From the artifact root, run
-
-```sh
+~~~sh
 lake update
 lake exe cache get
 lake build
 lake env python scripts/verify.py --report audit/compiler.txt
-```
+~~~
 
-The [audit script](scripts/verify.py) compiles the project sources in an empty temporary directory, checks each theorem type and proof body, and rejects disallowed proof constructs. It queries Lean for transitive axiom use and records direct dependencies, including those of private helpers. The three foundational axioms used by these proofs are `propext`, `Classical.choice`, and `Quot.sound`.
+The [verification script](scripts/verify.py) checks theorem types, proof bodies and transitive axiom use. The numerical calculations and network measurements have separate [Python reproduction instructions](experiments/README.md).
 
-The quadrature tables report numerical evaluations. Their stationarity equations and analytic limits are included in the formalization. Appendix H explicitly leaves open the subleading coefficient of the relative gap when width and budget grow jointly.
+## Build the paper
+
+The [reference directory](reference/) contains the manuscript, bibliography, styles and figures. With a TeX installation that provides pdfLaTeX and BibTeX, run the following from the repository root.
+
+~~~sh
+cd reference
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+~~~
+
+## Citation
+
+~~~bibtex
+@misc{zeng2026gradientorthogonalization,
+  title         = {Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps},
+  author        = {Sixian Zeng},
+  year          = {2026},
+  eprint        = {2611.35745},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.35745}
+}
+~~~
