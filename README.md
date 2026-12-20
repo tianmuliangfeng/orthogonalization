@@ -1,6 +1,6 @@
 # Gradient Orthogonalization: Optimality Thresholds and One-Step Gain Gaps
 
-**Sixian Zeng** · Qiuzhen College, Tsinghua University
+**Sixian Zeng** · Qiuzhen College, Tsinghua University · [Paper and abstract](https://tianmuliangfeng.github.io/papers/orthogonalization/) · [BibTeX](https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.bib)
 
 [arXiv:2611.35745](https://arxiv.org/abs/2611.35745) · [Paper PDF](reference/paper.pdf) · [LaTeX source](reference/main.tex) · [Lean proof index](audit/coverage.md) · [Experiments](experiments/README.md)
 
