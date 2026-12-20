@@ -29,4 +29,4 @@ The script embeds Times New Roman regular and bold from a local font installatio
 | `threshold_figure.pdf` | Two-band threshold calculations, including checks against independent tail inversion and asymptotic predictions. |
 | `frozen-probes-768.pdf` | Final-step estimates with per-seed and simultaneous fixed-seed intervals, read from `data/main-study/checkpoint_contrasts.csv` and `data/main-study/summary.json`. Pass `--data DIRECTORY` to read these two files elsewhere. |
 
-The publication PDFs are also available in [the paper’s figure directory](../reference/figures/). For this release, all three regenerated figures matched the manuscript figures pixel for pixel when rendered at 144 dpi.
+For this release, all three regenerated figures matched the figures in the [paper](https://tianmuliangfeng.github.io/papers/orthogonalization/) pixel for pixel when rendered at 144 dpi.

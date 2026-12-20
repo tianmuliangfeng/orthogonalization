@@ -4,10 +4,9 @@ __pycache__/
 /experiments/results/
 /experiments/generated-figures/
 
-# Local LaTeX outputs
-/reference/main.aux
-/reference/main.blg
-/reference/main.log
-/reference/main.out
-/reference/main.pdf
-/reference/main.synctex.gz
+# Keep the manuscript and source bundles out of the code repository.
+/reference/
+*.tex
+*.pdf
+*.zip
+*.tar.gz

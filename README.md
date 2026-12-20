@@ -2,7 +2,7 @@
 
 **Sixian Zeng** · Qiuzhen College, Tsinghua University · [Paper and abstract](https://tianmuliangfeng.github.io/papers/orthogonalization/) · [BibTeX](https://tianmuliangfeng.github.io/papers/orthogonalization/orthogonalization.bib)
 
-[arXiv:2611.35745](https://arxiv.org/abs/2611.35745) · [Paper PDF](reference/paper.pdf) · [LaTeX source](reference/main.tex) · [Lean proof index](audit/coverage.md) · [Experiments](experiments/README.md)
+[arXiv:2611.35745](https://arxiv.org/abs/2611.35745) · [Lean proof index](audit/coverage.md) · [Experiments](experiments/README.md)
 
 Gradient orthogonalization gives every singular direction the same step length. When is that restriction optimal, and how much can it cost in a single step? A single weak singular direction can make the threshold for exact optimality grow exponentially even as the gain lost by using a common step tends to zero.
 
@@ -15,7 +15,7 @@ This repository accompanies the v2 manuscript. It contains the mathematical proo
 | Theorem 3.1 · Critical slope | [Spectral bounds](MuonOutlier/UniformMatrixCap.lean), [threshold](MuonOutlier/CriticalRightSlope.lean), [attainment](MuonOutlier/CapAttainment.lean) |
 | Section 3.1 and Theorem 4.1 · Gain gaps | [Single weak direction](MuonOutlier.lean), [matched radial moments](MuonOutlier/MatchedMatrixLimit.lean), [numerical tables and figures](experiments/THEORY.md) |
 | Section 5 · Frozen Transformer layers | [Recorded measurements and analysis](experiments/EMPIRICAL.md), [training and data preparation](experiments/training/README.md) |
-| Appendix A.2 · Limits of orthogonal probes | [Mathematical argument](reference/model-appendix.tex), [small-dimensional checks](experiments/theory/check_orbits.py) |
+| Appendix A.2 · Limits of orthogonal probes | [Small-dimensional checks](experiments/theory/check_orbits.py) |
 | Appendix L · Additional experiments | [Short-schedule controls](experiments/pilot_controls/README.md), [rotation predictions](experiments/TRANSFER.md), [pretrained GPT-2](experiments/block_probe/README.md) |
 
 ## Reproduce the main comparisons
@@ -52,27 +52,15 @@ lake env python scripts/verify.py --report audit/compiler.txt
 
 The [verification script](scripts/verify.py) checks theorem types, proof bodies and transitive axiom use. The numerical calculations and network measurements have separate [Python reproduction instructions](experiments/README.md).
 
-## Build the paper
-
-The [reference directory](reference/) contains the manuscript, bibliography, styles and figures. With a TeX installation that provides pdfLaTeX and BibTeX, run the following from the repository root.
-
-~~~sh
-cd reference
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
-~~~
-
 ## Licenses
 
 | Material | Terms |
 |---|---|
 | Original code, including Lean proofs | [MIT](LICENSE) |
 | Original experimental measurements and derived results | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Covered files and attribution](experiments/DATA-LICENSE.md) |
-| Third-party code, dependencies, datasets, models and templates | Their original licenses and notices continue to apply. |
+| Third-party code, dependencies, datasets and models | Their original licenses and notices continue to apply. |
 
-The [paper, LaTeX sources and figures](reference/) are outside both grants. The bundled style and bibliography files retain their original notices.
+The paper and its figures are outside both grants.
 
 ## Citation
 
